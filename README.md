@@ -1,4 +1,6 @@
-# Algoritmo de Dijkstra — Documentação
+# Algoritmo de Dijkstra
+
+Trabalho para a 3 nota da cadeira de Projeto e Análise de Algoritmos
 
 ## 1. Implementação em Java
 
@@ -43,22 +45,12 @@ Contém o método `run(Graph graph, int source)` que executa o algoritmo e impri
 
 ### Complexidade de Tempo
 
-| Operação                     | Custo                |
-|------------------------------|----------------------|
-| Extração da min-heap         | O(log V) por nó      |
-| Inserção na min-heap         | O(log V) por aresta  |
-| Relaxamento de todas arestas | O(E log V)           |
-| **Total**                    | **O((V + E) log V)** |
-
-### Complexidade de Espaço
-
-| Estrutura           | Espaço       |
-|---------------------|--------------|
-| `distance[]`        | O(V)         |
-| `predecessor[]`     | O(V)         |
-| Min-heap            | O(E)         |
-| Lista de adjacência | O(V + E)     |
-| **Total**           | **O(V + E)** |
+| Operação                     | Custo               |
+|------------------------------|---------------------|
+| Extração da min-heap         | O(log V) por nó     |
+| Inserção na min-heap         | O(log V) por aresta |
+| Relaxamento de todas arestas | O(E log V)          |
+| **Total**                    | O((V + E) log V)    |
 
 ## 3. Identificação da Técnica de Projeto
 
@@ -102,9 +94,6 @@ Se todos os pesos são não-negativos, então o vértice com menor distância pr
 por nenhum caminho alternativo ainda não explorado — pois qualquer extensão de caminho só aumentaria (ou manteria) o
 custo total.
 
-Isso é conhecido como a **propriedade da escolha gulosa**, e junto com a **subestrutura ótima** dos caminhos mínimos,
-garante a corretude do algoritmo.
-
 ### 4.3 Complexidade, Quando Usar e Limitações
 
 **Complexidade:** `O((V + E) log V)` com min-heap binária.
@@ -112,8 +101,6 @@ garante a corretude do algoritmo.
 **Quando usar:**
 
 - Grafos com pesos **não-negativos**.
-- Problemas de roteamento, navegação, redes de comunicação.
-- Grafos esparsos (E ≪ V²), onde a vantagem sobre O(V²) é significativa.
 
 **Limitações — quando o Dijkstra NÃO funciona:**
 
@@ -122,19 +109,6 @@ garante a corretude do algoritmo.
 | Arestas com peso negativo  | A invariante gulosa é violada; distâncias podem ser incorretas | Bellman-Ford            |
 | Ciclos negativos           | Caminho mínimo pode ser −∞                                     | Bellman-Ford (detecção) |
 | Todos os pares de vértices | Dijkstra é de única fonte                                      | Floyd-Warshall          |
-| Grafo não-ponderado        | Dijkstra é desnecessariamente caro                             | BFS (O(V + E))          |
-
-**Exemplo de falha com peso negativo:**
-
-```
-0 ---(5)---> 1 ---(-8)---> 2
-|                           ^
-+----------(2)-------------+
-```
-
-O Dijkstra finalizaria `distance[2] = 2` (caminho 0→2), sem explorar o caminho `0→1→2` de custo `-3`, pois o nó 2 já
-teria
-sido "fechado".
 
 ### 4.4 Exemplo de Aplicação Real
 
@@ -152,16 +126,3 @@ O mapa é modelado como um grafo onde:
 
 O Dijkstra (ou variantes como o algoritmo A\*, que adiciona uma heurística de distância em linha reta) é executado para
 encontrar o **caminho de menor tempo** entre dois pontos.
-
-Em redes reais com bilhões de nós (o mapa do mundo inteiro), são aplicadas otimizações sobre o Dijkstra puro, como:
-
-- **Bidirectional Dijkstra** — busca simultânea da origem e do destino.
-- **Contraction Hierarchies** — pré-processamento que "encurta" o grafo para consultas ultra-rápidas.
-
-Ainda assim, o Dijkstra clássico é a base teórica de toda essa família de soluções.
-
-## Referências
-
-- CORMEN, T. H. et al. *Introduction to Algorithms*. 4. ed. MIT Press, 2022. Cap. 22 — Single-Source Shortest Paths.
-- SEDGEWICK, R.; WAYNE, K. *Algorithms*. 4. ed. Addison-Wesley, 2011. Cap. 4.4 — Shortest Paths.
-- DIJKSTRA, E. W. A note on two problems in connexion with graphs. *Numerische Mathematik*, v. 1, p. 269–271, 1959.
