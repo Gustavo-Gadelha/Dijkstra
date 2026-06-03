@@ -127,6 +127,46 @@ O mapa é modelado como um grafo onde:
 O Dijkstra (ou variantes como o algoritmo A\*, que adiciona uma heurística de distância em linha reta) é executado para
 encontrar o **caminho de menor tempo** entre dois pontos.
 
+### Grafos na main
+
+#### Exemplo 1 — Grafo não-direcionado
+
+```mermaid
+graph LR
+    0 <-->|2| 1
+    0 <-->|6| 3
+    1 <-->|3| 2
+    1 <-->|8| 3
+    1 <-->|5| 4
+    2 <-->|7| 5
+    3 <-->|9| 4
+    4 <-->|1| 5
+```
+
+#### Exemplo 2 — Grafo direcionado
+
+```mermaid
+graph LR
+    0 -->|10| 1
+    0 -->|3| 2
+    2 -->|4| 1
+    2 -->|8| 3
+    2 -->|2| 4
+    1 -->|2| 3
+    3 -->|5| 4
+    4 -->|1| 3
+```
+
+#### Exemplo 3 — Vértices inalcançáveis
+
+```mermaid
+graph LR
+    0 -->|1| 1
+    1 -->|2| 2
+    2 -->|4| 2
+    4 -->|1| 3
+```
+
 ### Referências
 
 - GeeksforGeeks. *Dijkstra’s Shortest Path Algorithm (Greedy Algo-7)*. 
