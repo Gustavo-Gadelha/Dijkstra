@@ -38,7 +38,7 @@ void main() {
 
     IO.println();
     IO.println("╔════════════════════════════════════════════════╗");
-    IO.println("║  Exemplo 3 — Vértices inalcançáveis           ║");
+    IO.println("║  Exemplo 3 — Vértices inalcançáveis            ║");
     IO.println("╚════════════════════════════════════════════════╝");
 
     Graph unreachable = new Graph(5);
