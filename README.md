@@ -126,3 +126,14 @@ O mapa é modelado como um grafo onde:
 
 O Dijkstra (ou variantes como o algoritmo A\*, que adiciona uma heurística de distância em linha reta) é executado para
 encontrar o **caminho de menor tempo** entre dois pontos.
+
+### Referências
+
+- GeeksforGeeks. *Dijkstra’s Shortest Path Algorithm (Greedy Algo-7)*. 
+  https://www.geeksforgeeks.org/dsa/dijkstras-shortest-path-algorithm-greedy-algo-7/
+
+- GeeksforGeeks. Dijkstra’s Algorithm for Adjacency List Representation (Greedy Algo-8).
+  https://www.geeksforgeeks.org/dsa/dijkstras-algorithm-for-adjacency-list-representation-greedy-algo-8/
+
+- GeeksforGeeks. *Introduction to Dijkstra’s Shortest Path Algorithm*.
+  https://www.geeksforgeeks.org/dsa/introduction-to-dijkstras-shortest-path-algorithm/
